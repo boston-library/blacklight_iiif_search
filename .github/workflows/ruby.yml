@@ -15,7 +15,7 @@ permissions:
 jobs:
   test:
     name: test (ruby ${{ matrix.ruby }} / rails ${{ matrix.rails_version }})
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         ruby-version: ["3.4"]

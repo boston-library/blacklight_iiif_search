@@ -1,13 +1,9 @@
 # frozen_string_literal: true
 
-# testing environent:
+# testing environment:
 ENV['RAILS_ENV'] ||= 'test'
 
-require 'coveralls'
-Coveralls.wear!
-
 # engine_cart:
-require 'bundler/setup'
 require 'engine_cart'
 EngineCart.load_application!
 

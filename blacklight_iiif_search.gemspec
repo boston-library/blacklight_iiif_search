@@ -25,10 +25,11 @@ Gem::Specification.new do |s|
   s.add_dependency 'rails', '>= 6', '< 9'
   s.add_dependency 'blacklight', '~> 7.0'
   s.add_dependency 'iiif-presentation'
+  s.add_dependency 'rsolr', '>= 1.0', '< 3'
 
-  s.add_development_dependency 'rspec-rails', '~> 3.0'
+  s.add_development_dependency 'rspec-rails', '~> 6.0.3'
   s.add_development_dependency 'solr_wrapper', '~> 4.0'
-  s.add_development_dependency 'engine_cart', '~> 2.1'
+  s.add_development_dependency 'engine_cart', '~> 2.2'
   s.add_development_dependency 'byebug'
   s.add_development_dependency 'bixby', '~> 4.0.0'
 end
