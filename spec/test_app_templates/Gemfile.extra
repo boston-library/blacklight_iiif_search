@@ -1,0 +1,2 @@
+# ActiveSupport < 8 passes quirks_mode, which json 3 removed
+gem 'json', '< 3' if ENV['RAILS_VERSION'].to_s.start_with?('7.')
