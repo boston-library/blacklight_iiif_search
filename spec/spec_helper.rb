@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# testing environent:
+# testing environment:
 ENV['RAILS_ENV'] ||= 'test'
 
 # engine_cart:
