@@ -1,0 +1,2 @@
+# ActiveSupport before 8.1 passes quirks_mode, which json 3 removed
+gem 'json', '< 3' if ENV['RAILS_VERSION'] && Gem::Version.new(ENV['RAILS_VERSION']) < Gem::Version.new('8.1')

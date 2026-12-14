@@ -1,15 +1,10 @@
 source 'https://rubygems.org'
 
-gemspec
-
-group :development, :test do
-  gem 'coveralls', require: false
-end
+gemspec path: File.expand_path('..', __FILE__)
 
 # To use a debugger
 # gem 'byebug', group: [:development, :test]
 
-gem 'engine_cart'
 # BEGIN ENGINE_CART BLOCK
 # engine_cart: 1.2.0
 # engine_cart stanza: 0.10.0

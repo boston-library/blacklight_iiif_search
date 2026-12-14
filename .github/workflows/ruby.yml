@@ -1,0 +1,35 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (ruby ${{ matrix.ruby-version }} / rails ${{ matrix.rails_version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-version: ["3.4"]
+        rails_version: ["7.2.3", "8.0.4", "8.1.2"]
+    env:
+      RAILS_VERSION: ${{ matrix.rails_version }}
+      ENGINE_CART_RAILS_OPTIONS: "--skip-git --skip-listen --skip-spring --skip-keeps --skip-action-cable --skip-coffee --skip-test"
+    steps:
+      - uses: actions/checkout@v4
+      # Solr 7 uses JVM flags that Java 14+ removed
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+          bundler: "2.7.2"
+      - name: Install dependencies
+        run: bundle install
+      - name: Run linter and tests
+        run: bundle exec rake ci
