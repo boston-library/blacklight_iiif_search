@@ -45,7 +45,7 @@ module BlacklightIiifSearch
     end
 
     def bundle_install
-      Bundler.with_clean_env do
+      Bundler.with_unbundled_env do
         run 'bundle install'
       end
     end

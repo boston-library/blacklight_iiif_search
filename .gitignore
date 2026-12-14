@@ -18,5 +18,4 @@ Gemfile.lock
 .coveralls.yml
 *.gem
 coverage/*
-
-
+.tool-versions
